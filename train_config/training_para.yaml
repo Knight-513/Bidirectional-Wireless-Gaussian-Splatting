@@ -1,0 +1,61 @@
+adaptive_controller_config:
+  num_iterations_warm_up: 1000
+  num_iterations_densify: 500
+  transparent_alpha_threshold: 0.0
+  densification_2D_position_gradient_threshold: 6e-6
+  densification_2D_position_avg_gradient_threshold: 1
+  densification_multi_frame_2D_position_gradient_threshold: 1e-2
+  densification_multi_frame_position_gradients_threshold: 100.     
+  under_reconstructed_move_factor: 1.5  #important
+  under_reconstructed_threshold: 0.03
+  gaussian_split_factor_phi: 1.8
+  num_iterations_reset_alpha: 3000
+  reset_alpha_value: 3.0
+  enable_ellipsoid_offset: False
+  enable_sample_from_point: True
+  decay_value: 1
+  decay_interval: 5000
+  too_big_threshold: 0.4
+  # z = 1.0
+Gaussian_Ellipsoid_scene_config:
+  num_of_features: 282
+  initial_alpha: 3.0
+  initial_gamma: 0.0
+  max_initial_covariance: 3000.0
+  initial_covariance_ratio: 0.2
+  max_num_points_ratio: 4.0 ##maximun num of ellipsoid, determined by GPU memory
+increase_SH_degree_interval: 1000
+log-loss-interval: 10
+log-metrics-interval: 100
+print-metrics-to-console: True
+log_validation_image: False
+Ellipsoid_position_lr: 0.0001
+feature_learning_rate: 0.005
+max_sh_band: 3
+Ellipsoid_position_lr_decay_rate: 0.99
+Ellipsoid_position_lr_decay_interval: 100
+Ellipsoid_features_lr_decay_rate: 1.
+loss-function-config:
+  lambda_value: 2.5
+  #enable_regularization: bool = True
+num-iterations: 20001
+pointcloud_ply_path: src/scenarios/Bedroom.ply
+dataset_path: src/Bedroom
+rasterisation-config:
+  Rx_row: 4 
+  Rx_col: 4
+  vertical_spacing: 0.5
+  horizontal_spacing: 0.5
+  depth_to_sort_key_scale: 1e4
+  grad_SBH_factor: 2.
+  grad_high_order_SBH_factor: 0.5
+  grad_high_order_SBH_factor_Im: 0.05
+  grad_s_factor: 0.002
+  grad_q_factor: 0.2
+  grad_alpha_factor: 1.
+  grad_gamma_factor: 5.
+  grad_coeffient: 0.002
+summary-writer-log-dir: logs/result/test1
+val-interval: 2000
+
+
